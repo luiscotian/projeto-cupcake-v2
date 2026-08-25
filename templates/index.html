@@ -8,53 +8,61 @@
 </head>
 <body>
 
-    <!-- Cabeçalho com as Abas -->
     <header>
         <div class="logo">Cupcake Gourmet Valentim</div>
         <nav>
             <a href="#">Início</a>
             <a href="#cardapio">Cardápio</a>
             <a href="#historia">Nossa História</a>
+            <a href="#" id="login-btn">👤 Entrar com Google</a>
             <a href="#" class="carrinho-btn">🛒 Carrinho (<span id="cart-count">0</span>)</a>
         </nav>
     </header>
 
-    <!-- Seção Principal / Banner (Início) -->
     <section class="hero">
         <h1>Cupcake Gourmet Valentim</h1>
         <h2>Cupcakes artesanais e saudáveis, adoçados naturalmente para você e sua família!</h2>
     </section>
 
-    <!-- Seção do Cardápio / Produtos -->
     <section id="cardapio" class="cardapio-section">
         <h2 class="section-title">Nosso Cardápio</h2>
         <div id="produtos-container" class="grid-container">
-            <!-- Os produtos serão carregados dinamicamente via JavaScript -->
+            <!-- Produtos carregados via JS -->
         </div>
     </section>
 
-    <!-- Seção de Nossa História -->
     <section id="historia" class="historia-section">
         <div class="historia-container">
             <h2>Nossa História & Propósito</h2>
-            <p>
-                O <strong>Cupcake Gourmet Valentim</strong> nasceu muito além de uma simples confeitaria: ele é fruto de amor, cuidado e inclusão. A nossa inspiração maior veio do meu filho, diagnosticado com a <strong>Síndrome de Prader-Willi (SPW)</strong>.
-            </p>
-            <p>
-                A Síndrome de Prader-Willi é uma condição genética rara que, entre suas principais características, apresenta a hiperfagia (uma sensação constante de fome) e a extrema dificuldade do organismo em processar açúcares e carboidratos refinados, o que exige um controle rigoroso da dieta para evitar complicações graves à saúde.
-            </p>
-            <p>
-                Movidos pelo desejo de proporcionar a ele — e a tantas outras pessoas com restrições alimentares ou que buscam um estilo de vida mais saudável — o prazer de saborear um docinho sem culpa, desenvolvemos receitas exclusivas. Nossos cupcakes são <strong>100% livres de açúcar refinado</strong>, adoçados de forma natural e nutritiva, provando que o sabor e a saúde podem andar perfeitamente de mãos dadas.
-            </p>
+            <p>O <strong>Cupcake Gourmet Valentim</strong> nasceu muito além de uma simples confeitaria: ele é fruto de amor, cuidado e inclusão. A nossa inspiração maior veio do meu filho, diagnosticado com a <strong>Síndrome de Prader-Willi (SPW)</strong>.</p>
+            <p>A Síndrome de Prader-Willi exige um controle rigoroso da dieta. Movidos pelo desejo de proporcionar a ele — e a tantas outras pessoas com restrições alimentares — o prazer de saborear um docinho sem culpa, criamos receitas exclusivas <strong>100% livres de açúcar refinado</strong>.</p>
         </div>
     </section>
 
-    <!-- Rodapé -->
+    <!-- Modal de Checkout -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>🛒 Finalizar Pedido</h2>
+            <div id="lista-carrinho"></div>
+            <h3 id="total-carrinho" style="text-align: right; color: #db2777;">Total: R$ 0,00</h3>
+            
+            <div class="pagamento-section">
+                <h4>Forma de Pagamento:</h4>
+                <select id="forma-pagamento">
+                    <option value="pix">PIX (Aprovação imediata)</option>
+                    <option value="cartao">Cartão de Crédito</option>
+                </select>
+            </div>
+            
+            <button id="confirmar-compra" class="btn-confirmar">Concluir Pagamento</button>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 Cupcake Gourmet Valentim - Projeto Integrador Transdisciplinar (Engenharia de Software II)</p>
+        <p>&copy; 2026 Cupcake Gourmet Valentim - Projeto Integrador Transdisciplinar</p>
     </footer>
 
-    <!-- Script de consumo da API -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
